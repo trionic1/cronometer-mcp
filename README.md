@@ -10,7 +10,7 @@
 
 ## Why this exists
 
-Logging every ingredient by hand gets tedious fast. The whole point of this project is quality of life: you can pull out your phone, talk or type to an AI assistant you already use, and say things like:
+Tired of manually searching and logging foods yourself? Simply save it in your notepad, speak it out into a chat (or type it), and let the billion dollar AI supercenters do the math for you. Pull out your phone, open the AI assistant you already use, and say things like:
 
 * *"Log four rice cakes and 10 grams of honey into Cronometer."*
 * *"Log 200 grams of chicken, 30 grams of zero sugar barbecue sauce, and 100 grams of cooked rice."*
