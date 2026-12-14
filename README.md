@@ -5,14 +5,25 @@
 <h1 align="center">cronometer-mcp</h1>
 
 <p align="center">
-  A self-hosted Model Context Protocol (MCP) server for Cronometer. Log meals, edit portions, check daily macros, and adjust nutrition goals from any MCP-compatible AI app on your phone or desktop.
+  Self-hosted MCP server for Cronometer. Tell Claude, ChatGPT, Gemini, or any MCP-compatible AI what you ate and let it log the food, macros, and goal updates directly to your diary.
 </p>
 
 ## Why this exists
 
-Cronometer does not offer an official public API. If you want to tell an AI assistant on your phone *"I ate three rice cakes and 10 grams of honey"* or *"bump my protein goal to 180g"* and have it update your diary directly, there is no built-in connector for it.
+Logging every ingredient by hand gets tedious fast. The whole point of this project is quality of life: you can pull out your phone, talk or type to an AI assistant you already use, and say things like:
 
-`cronometer-mcp` bridges that gap. It runs as a lightweight Python server on your own machine, talks to Cronometer's mobile endpoints, and exposes clean tools over `stdio` (desktop clients) or Streamable HTTP with OAuth 2.0 + PKCE (mobile connectors like Gemini Custom Connected Apps).
+* *"Log four rice cakes and 10 grams of honey into Cronometer."*
+* *"Log 200 grams of chicken, 30 grams of zero sugar barbecue sauce, and 100 grams of cooked rice."*
+* *"Bump my protein target to 180g and set calories to 2200."*
+
+Instead of just printing a rough macro estimate in chat, the AI searches Cronometer, resolves the foods and gram weights, logs them straight to your diary, and reads back your updated totals. Cronometer does not offer an official public API, so this project bridges your AI app directly to Cronometer's mobile endpoints.
+
+## You have to self-host this
+
+There is **no hosted public server** for this project. Your Cronometer login stays on your own hardware.
+
+* **To use this from your phone:** You need this server running on a PC or always-on home machine, exposed over HTTPS with something like **Tailscale Funnel** (`tailscale funnel 8787`) or a **Cloudflare Tunnel** so your mobile AI app can reach it.
+* **To use this on your desktop only:** Desktop MCP clients (Claude Desktop, Claude Code, Codex, Cursor) can launch `server.py` locally over `stdio` without opening any ports or tunnels.
 
 <p align="center">
   <img src="assets/gemini-connector.png" alt="Gemini Custom Connected App showing synced Cronometer MCP tools" width="680" />
