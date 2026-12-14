@@ -90,6 +90,39 @@ For desktop MCP clients (Claude Desktop, Cursor, etc.), you can run over stdio i
 python server.py --transport stdio
 ```
 
+## Compatible Clients
+
+Because `cronometer-mcp` implements standard MCP over both `stdio` and Streamable HTTP (with OAuth 2.0 + PKCE and Bearer auth), it works with any MCP-compatible AI client without modifying the server:
+
+* **Remote / Web / Mobile (Streamable HTTP + OAuth 2.0):** Gemini (Custom Connected Apps), ChatGPT (Connectors / Developer Mode), Claude Web and Mobile (Custom Connectors)
+* **Local / Desktop / CLI (`stdio`):** Claude Desktop, Claude Code, OpenAI Codex CLI, Cursor, Windsurf, VS Code, Antigravity
+
+### Local `stdio` config example (Claude Desktop, Cursor, etc.)
+
+```json
+{
+  "mcpServers": {
+    "cronometer": {
+      "command": "/path/to/cronometer-mcp/.venv/bin/python",
+      "args": ["/path/to/cronometer-mcp/server.py", "--transport", "stdio"],
+      "env": {
+        "CRONOMETER_EMAIL": "your-email@example.com",
+        "CRONOMETER_PASSWORD": "your-password",
+        "CRONOMETER_TZ": "America/Chicago"
+      }
+    }
+  }
+}
+```
+
+On Windows, point `command` to `C:\\path\\to\\cronometer-mcp\\.venv\\Scripts\\python.exe`.
+
+For **Claude Code**:
+
+```bash
+claude mcp add cronometer -- /path/to/cronometer-mcp/.venv/bin/python /path/to/cronometer-mcp/server.py --transport stdio
+```
+
 ## Connecting from Gemini on your phone
 
 1. Expose port `8787` over HTTPS (for example `tailscale funnel 8787`).
@@ -99,6 +132,14 @@ python server.py --transport stdio
    * **Client ID:** `cronometer-mcp`
    * **Client secret:** your `MCP_BEARER_TOKEN` from `.env`
 4. Click **Next**, enter that same secret on the authorization page, click **Approve & Connect**, and click **Connect**.
+
+## Bundled Agent Skill
+
+This repository includes an optional skill at [`skills/cronometer-food-logger/SKILL.md`](skills/cronometer-food-logger/SKILL.md) for skill-capable agents (Claude, Codex, Antigravity, etc.). It instructs the model to:
+
+* Always log directly to Cronometer instead of stopping at manual macro estimates
+* Convert casual portions (scoops, cups, pieces) to exact gram weights using `measure_display` before calling `log_meal` or `log_food`
+* Verify the returned `grams`, `daily_consumed`, and `daily_remaining` values and fix mistakes with `remove_diary_entries`
 
 ## Security notes
 
