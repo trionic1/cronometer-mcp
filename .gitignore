@@ -1,0 +1,21 @@
+# Secrets & local config
+.env
+.env.*
+!.env.example
+
+# Reverse-engineering / proprietary APK artifacts
+re/
+*.apk
+*.so
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db

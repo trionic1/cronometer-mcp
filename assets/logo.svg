@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="cronometer-mcp logo">
+  <rect width="128" height="128" rx="28" fill="#14171c"/>
+  <circle cx="64" cy="64" r="36" fill="none" stroke="#272c36" stroke-width="10"/>
+  <path d="M 89.45 38.55 A 36 36 0 1 0 89.45 89.45" fill="none" stroke="#ff7a18" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="92" cy="40" r="6" fill="#ff7a18"/>
+  <circle cx="92" cy="88" r="6" fill="#eef1f6"/>
+  <circle cx="64" cy="64" r="7" fill="#eef1f6"/>
+</svg>
